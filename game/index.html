@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a tactical card game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage" aria-label="Emberfall Duel card game">
+  <canvas id="ember-canvas" width="1280" height="720"></canvas>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="title-screen" class="screen">
+    <div class="title-kicker">✦ A TACTICAL CARD DUEL ✦</div>
+    <h1 id="game-logo">EMBERFALL<br><span>DUEL</span></h1>
+    <p class="title-tagline">Outplay the Warden of the Ninth Tide.<br>
+      Chain one element, strike with combos, and keep your lantern lit.</p>
+    <div id="title-card-fan" aria-hidden="true"></div>
+    <div class="difficulty-row" role="group" aria-label="Choose difficulty">
+      <button class="difficulty-button" data-difficulty="apprentice">🌱 APPRENTICE<small>Warden 24 HP · gentle</small></button>
+      <button class="difficulty-button selected" data-difficulty="warden">🔥 WARDEN<small>Warden 30 HP · fair fight</small></button>
+      <button class="difficulty-button" data-difficulty="nightmare">🌑 NIGHTMARE<small>Warden 38 HP · ruthless</small></button>
+    </div>
+    <button id="start-duel-button">⚔&nbsp; START THE DUEL</button>
+    <div class="title-help">
+      <span><b>Click</b> a card to play it</span><span class="dot">•</span>
+      <span><b>Click</b> your creature, then a target, to attack</span><span class="dot">•</span>
+      <span><b>1–7</b> select card</span><span class="dot">•</span>
+      <span><b>E</b> end turn</span><span class="dot">•</span>
+      <span><b>H</b> help</span>
+    </div>
+    <div id="title-record" class="title-record"></div>
+  </section>
+
+  <!-- ============ BATTLE TABLE ============ -->
+  <section id="battle-screen" class="screen hidden">
+    <header id="opponent-bar" class="hero-bar"></header>
+    <div id="opponent-hand" class="hand-row opponent"></div>
+    <div id="opponent-board" class="board-row"></div>
+
+    <div id="table-middle">
+      <div id="turn-banner">YOUR TURN</div>
+      <div id="combo-meter" title="Play cards of one element in a turn to build a combo"></div>
+      <div id="battle-log" aria-live="polite"></div>
+      <div id="intent-banner"></div>
+    </div>
+
+    <div id="player-board" class="board-row"></div>
+    <div id="player-hand" class="hand-row player"></div>
+    <footer id="player-bar" class="hero-bar"></footer>
+
+    <div id="side-controls">
+      <button id="end-turn-button">END TURN ▸</button>
+      <button id="help-button" title="How to play (H)">? HELP</button>
+      <button id="sound-button" title="Toggle sound (M)">♪ SOUND</button>
+      <button id="concede-button" title="Concede this duel">⚑ CONCEDE</button>
+    </div>
+    <div id="score-strip"></div>
+  </section>
+
+  <!-- ============ END SCREEN (WIN / LOSS) ============ -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-emblem">🏆</div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-subtitle"></p>
+    <div id="end-stats"></div>
+    <div class="end-buttons">
+      <button id="rematch-button">↻ REMATCH</button>
+      <button id="next-warden-button">NEXT WARDEN ▸</button>
+      <button id="back-to-title-button">TITLE SCREEN</button>
+    </div>
+  </section>
+
+  <!-- ============ HELP OVERLAY ============ -->
+  <section id="help-overlay" class="hidden">
+    <div class="help-card">
+      <h2>How to play Emberfall Duel</h2>
+      <div class="help-columns">
+        <div>
+          <h3>🎯 Goal</h3>
+          <p>Bring the Warden's <b>lantern (HP)</b> to zero before yours goes out.</p>
+          <h3>🔥 Ember energy</h3>
+          <p>You gain +1 max Ember each turn (up to 8) and refill. Cards cost Ember — the gem in their top-left corner.</p>
+          <h3>🃏 Playing cards</h3>
+          <p><b>Click</b> a glowing card (or press <b>1–7</b>) to play it. Creatures join your board (max 4); spells fire at once.</p>
+        </div>
+        <div>
+          <h3>⚔ Attacking</h3>
+          <p>Click a ready creature, then click an enemy creature or the Warden. <b>Guard</b> creatures must be attacked first. <b>Swift</b> creatures attack the turn they arrive.</p>
+          <h3>✦ Element combos</h3>
+          <p>Play 2+ cards of the <b>same element</b> in one turn: the 2nd and later cards gain a bonus — Ember burns, Tide mends, Stone shields, Gale draws.</p>
+          <h3>⌨ Keys</h3>
+          <p><b>E</b> end turn · <b>H</b> help · <b>M</b> sound · <b>Esc</b> cancel / close</p>
+        </div>
+      </div>
+      <div id="help-elements"></div>
+      <button id="close-help-button">GOT IT — BACK TO THE DUEL</button>
+    </div>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+  <div id="floating-layer"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
